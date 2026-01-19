@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Live Chat - ArddStoreID</title>
+
+    <style>
+
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b2744;
+            min-height: 100vh;
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 350px;
+            background: #1a3a52;
+            border-radius: 15px;
+            overflow: hidden;
+            height: calc(100vh - 40px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            background: #2196f3;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .btn-new-chat {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-new-chat:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-back {
+            display: block;
+            margin: 15px 20px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-rooms-content {
+            padding: 30px;
+            text-align: center;
+            color: #8899aa;
+        }
+
+        .no-rooms-text {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .create-room-link {
+            color: #2196f3;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .create-room-link:hover {
+            text-decoration: underline;
+        }
+
+        .chat-list {
+            display: none;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .chat-room-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .chat-room-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-room-item.active {
+            background: rgba(33, 150, 243, 0.2);
+            border-left: 3px solid #2196f3;
+        }
+
+        .chat-room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .chat-room-name {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .chat-room-time {
+            color: #8899aa;
+            font-size: 12px;
+        }
+
+        .chat-room-preview {
+            color: #8899aa;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .main-content {
+            flex: 1;
+            background: #1a3a52;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .chat-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(33, 150, 243, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .chat-icon svg {
+            width: 60px;
+            height: 60px;
+            stroke: #2196f3;
+        }
+
+        .empty-state h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: #8899aa;
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .btn-create-chat {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-create-chat:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .chat-container {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .chat-container.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: #2196f3;
+            padding: 20px;
+            color: white;
+        }
+
+        .chat-header h3 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .chat-header .status {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #0f2638;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.received {
+            align-items: flex-start;
+        }
+
+        .message.sent {
+            align-items: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.received .message-bubble {
+            background: #1a3a52;
+            color: white;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.sent .message-bubble {
+            background: #2196f3;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-footer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            padding: 0 5px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #8899aa;
+        }
+
+        .message-status {
+            display: flex;
+            align-items: center;
+        }
+
+        .check-icon {
+            width: 14px;
+            height: 14px;
+            color: #8899aa;
+        }
+
+        .check-icon.read {
+            color: #2196f3;
+        }
+
+        .chat-input {
+            padding: 15px 20px;
+            background: #1a3a52;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            background: #0f2638;
+            color: white;
+        }
+
+        .chat-input input::placeholder {
+            color: #8899aa;
+        }
+
+        .chat-input input:focus {
+            border-color: #2196f3;
+        }
+
+        .send-btn {
+            background: #2196f3;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #1976d2;
+            transform: scale(1.05);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a3a52;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #0f2638;
+            color: white;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .modal-input::placeholder {
+            color: #8899aa;
+        }
+
+        .modal-input:focus {
+            border-color: #2196f3;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .modal-btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-btn-create {
+            background: #2196f3;
+            color: white;
+        }
+
+        .modal-btn-create:hover {
+            background: #1976d2;
+        }
+
+        .admin-status {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8899aa;
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f44336;
+        }
+
+        .status-dot.online {
+            background: #4caf50;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: 300px;
+            }
+
+            .main-content {
+                height: calc(100vh - 340px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Chat Rooms</h2>
+            <button class="btn-new-chat" onclick="createNewChat()">+ Chat Baru</button>
+        </div>
+        
+        <a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+        
+        <div class="admin-status">
+            <span class="status-dot" id="adminStatusDot"></span>
+            <span id="adminStatusText">Mengecek status admin...</span>
+        </div>
+        
+        <div class="chat-rooms-content" id="emptyState">
+            <div class="no-rooms-text">No chat rooms found</div>
+            <a class="create-room-link" onclick="createNewChat()">Create your first chat room</a>
+        </div>
+        <div class="chat-list" id="chatList"></div>
+    </div>
+
+    <div class="main-content">
+        <div class="empty-state" id="emptyMainState">
+            <div class="chat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+            <h1>Pilih Chat Room</h1>
+            <p>Pilih chat room dari daftar untuk memulai percakapan</p>
+            <button class="btn-create-chat" onclick="createNewChat()">Buat Chat Baru</button>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <h3 id="currentChatName">Chat Room</h3>
+                <div class="status" id="chatStatus">● Menunggu admin...</div>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Ketik pesan..." />
+                <button class="send-btn" id="sendBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="createRoomModal">
+        <div class="modal-content">
+            <div class="modal-header">Buat Chat Room Baru</div>
+            <input 
+                type="text" 
+                class="modal-input" 
+                id="roomNameInput" 
+                placeholder="Nama Anda..."
+                maxlength="50"
+            />
+            <input 
+                type="tel" 
+                class="modal-input" 
+                id="roomPhoneInput" 
+                placeholder="No. Telepon (opsional)..."
+                maxlength="15"
+            />
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="modal-btn modal-btn-create" onclick="confirmCreateRoom()">Buat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chatRooms = [];
+        let currentRoomId = null;
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.getHours().toString().padStart(2, '0') + ':' + 
+                   now.getMinutes().toString().padStart(2, '0');
+        }
+
+        function checkAdminStatus() {
+            const adminStatus = localStorage.getItem('adminStatus');
+            const statusDot = document.getElementById('adminStatusDot');
+            const statusText = document.getElementById('adminStatusText');
+            
+            if (adminStatus === 'online') {
+                statusDot.classList.add('online');
+                statusText.textContent = 'Admin Online';
+            } else {
+                statusDot.classList.remove('online');
+                statusText.textContent = 'Admin Offline';
+            }
+        }
+
+        function createNewChat() {
+            const modal = document.getElementById('createRoomModal');
+            const nameInput = document.getElementById('roomNameInput');
+            const phoneInput = document.getElementById('roomPhoneInput');
+            modal.classList.add('active');
+            nameInput.value = '';
+            phoneInput.value = '';
+            nameInput.focus();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('createRoomModal');
+            modal.classList.remove('active');
+        }
+
+        function confirmCreateRoom() {
+            const nameInput = document.getElementById('roomNameInput');
+            const phoneInput = document.getElementById('roomPhoneInput');
+            const roomName = nameInput.value.trim();
+            const roomPhone = phoneInput.value.trim();
+            
+            if (roomName) {
+                const newRoom = {
+                    id: Date.now(),
+                    name: roomName,
+                    messages: [{
+                        text: 'Halo! Saya ' + roomName + '. Apakah Saya Bisa Berkonsultasi?',
+                        time: getCurrentTime(),
+                        type: 'sent',
+                        read: false
+                    }],
+                    lastMessage: 'Halo! Saya ' + roomName + '. Apakah Saya Bisa Berkonsultasi?',
+                    lastTime: getCurrentTime()
+                };
+                
+                chatRooms.push(newRoom);
+                
+                // Simpan ke customer chats untuk admin
+                saveToCustomerChats(newRoom, roomPhone);
+                
+                updateChatList();
+                closeModal();
+                openChatRoom(newRoom.id);
+            } else {
+                alert('Nama tidak boleh kosong!');
+            }
+        }
+
+        function saveToCustomerChats(room, phone) {
+            let customerChats = [];
+            const stored = localStorage.getItem('customerChats');
+            if (stored) {
+                customerChats = JSON.parse(stored);
+            }
+            
+            const customerChat = {
+                id: room.id,
+                customerName: room.name,
+                customerPhone: phone || '-',
+                messages: room.messages.map(msg => ({
+                    text: msg.text,
+                    time: msg.time,
+                    sender: 'customer'
+                })),
+                lastMessage: room.lastMessage,
+                lastTime: room.lastTime,
+                replied: false
+            };
+            
+            customerChats.push(customerChat);
+            localStorage.setItem('customerChats', JSON.stringify(customerChats));
+        }
+
+        function updateCustomerChat(roomId, newMessage) {
+            let customerChats = [];
+            const stored = localStorage.getItem('customerChats');
+            if (stored) {
+                customerChats = JSON.parse(stored);
+            }
+            
+            const chatIndex = customerChats.findIndex(c => c.id === roomId);
+            if (chatIndex !== -1) {
+                customerChats[chatIndex].messages.push({
+                    text: newMessage.text,
+                    time: newMessage.time,
+                    sender: 'customer'
+                });
+                customerChats[chatIndex].lastMessage = newMessage.text;
+                customerChats[chatIndex].lastTime = newMessage.time;
+                customerChats[chatIndex].replied = false;
+                
+                localStorage.setItem('customerChats', JSON.stringify(customerChats));
+            }
+        }
+
+        function checkForAdminReplies() {
+            if (!currentRoomId) return;
+            
+            let customerChats = [];
+            const stored = localStorage.getItem('customerChats');
+            if (stored) {
+                customerChats = JSON.parse(stored);
+            }
+            
+            const customerChat = customerChats.find(c => c.id === currentRoomId);
+            if (customerChat) {
+                const room = chatRooms.find(r => r.id === currentRoomId);
+                if (room) {
+                    // Cek apakah ada pesan baru dari admin
+                    const adminMessages = customerChat.messages.filter(m => m.sender === 'admin');
+                    const currentAdminCount = room.messages.filter(m => m.type === 'received').length;
+                    
+                    if (adminMessages.length > currentAdminCount) {
+                        // Ada pesan baru dari admin
+                        const newAdminMessages = adminMessages.slice(currentAdminCount);
+                        newAdminMessages.forEach(msg => {
+                            room.messages.push({
+                                text: msg.text,
+                                time: msg.time,
+                                type: 'received',
+                                read: false
+                            });
+                        });
+                        
+                        room.lastMessage = 'Admin: ' + newAdminMessages[newAdminMessages.length - 1].text;
+                        room.lastTime = newAdminMessages[newAdminMessages.length - 1].time;
+                        
+                        displayMessages(room);
+                        updateChatList();
+                        
+                        // Tandai pesan customer sebagai dibaca
+                        room.messages.forEach(msg => {
+                            if (msg.type === 'sent') {
+                                msg.read = true;
+                            }
+                        });
+                        displayMessages(room);
+                    }
+                }
+            }
+        }
+
+        function updateChatList() {
+            const chatList = document.getElementById('chatList');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (chatRooms.length > 0) {
+                emptyState.style.display = 'none';
+                chatList.style.display = 'block';
+                
+                chatList.innerHTML = chatRooms.map(room => `
+                    <div class="chat-room-item ${room.id === currentRoomId ? 'active' : ''}" onclick="openChatRoom(${room.id})">
+                        <div class="chat-room-header">
+                            <div class="chat-room-name">${room.name}</div>
+                            <div class="chat-room-time">${room.lastTime}</div>
+                        </div>
+                        <div class="chat-room-preview">${room.lastMessage}</div>
+                    </div>
+                `).join('');
+            } else {
+                emptyState.style.display = 'block';
+                chatList.style.display = 'none';
+            }
+        }
+
+        function openChatRoom(id) {
+            currentRoomId = id;
+            const room = chatRooms.find(r => r.id === id);
+            
+            if (room) {
+                document.getElementById('emptyMainState').style.display = 'none';
+                document.getElementById('chatContainer').classList.add('active');
+                document.getElementById('currentChatName').textContent = room.name;
+                
+                const adminStatus = localStorage.getItem('adminStatus');
+                const statusEl = document.getElementById('chatStatus');
+                if (adminStatus === 'online') {
+                    statusEl.textContent = '● Admin Online';
+                } else {
+                    statusEl.textContent = '● Admin Offline';
+                }
+                
+                displayMessages(room);
+                updateChatList();
+            }
+        }
+
+        function displayMessages(room) {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = room.messages.map(msg => {
+                let statusIcon = '';
+                if (msg.type === 'sent') {
+                    if (msg.read) {
+                        statusIcon = `
+                            <div class="message-status">
+                                <svg class="check-icon read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <svg class="check-icon read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: -8px;">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        `;
+                    } else {
+                        statusIcon = `
+                            <div class="message-status">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        `;
+                    }
+                }
+                
+                return `
+                    <div class="message ${msg.type}">
+                        <div class="message-bubble">${msg.text}</div>
+                        <div class="message-footer">
+                            <div class="message-time">${msg.time}</div>
+                            ${statusIcon}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (text && currentRoomId) {
+                const room = chatRooms.find(r => r.id === currentRoomId);
+                
+                if (room) {
+                    const message = {
+                        text: text,
+                        time: getCurrentTime(),
+                        type: 'sent',
+                        read: false
+                    };
+                    
+                    room.messages.push(message);
+                    room.lastMessage = text;
+                    room.lastTime = getCurrentTime();
+                    
+                    input.value = '';
+                    displayMessages(room);
+                    updateChatList();
+                    
+                    // Update customer chat untuk admin
+                    updateCustomerChat(currentRoomId, message);
+                }
+            }
+        }
+
+        document.getElementById('sendBtn').addEventListener('click', sendMessage);
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.getElementById('roomNameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('roomPhoneInput').focus();
+            }
+        });
+
+        document.getElementById('roomPhoneInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                confirmCreateRoom();
+            }
+        });
+
+        document.getElementById('createRoomModal').addEventListener('click', (e) => {
+            if (e.target.id === 'createRoomModal') {
+                closeModal();
+            }
+        });
+
+        // Check admin status setiap 3 detik
+        setInterval(checkAdminStatus, 3000);
+        checkAdminStatus();
+        
+        // Check for admin replies setiap 2 detik
+        setInterval(checkForAdminReplies, 2000);
+    </script>
+</body>
+</html>

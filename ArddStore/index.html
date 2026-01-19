@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>ArddStoreID - Top Up Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+ 
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/images/products/logo.png" class="logo">
+  </div>
+
+  <nav class="nav-menu">
+    <a href="index.html">BERANDA</a>
+    <a href="#">GAMEPASS</a>
+    <a href="robux.html">TOP UP</a>
+    <a href="#">ITEM</a>
+    <a href="#">LAYANAN JOKI</a>
+    <a href="#">CEK TRANSAKSI</a>
+    <a href="livechat.html">LIVE CHAT</a>
+    <a href="admin-panel.html" id="adminPanelBtn" style="display:none;">ADMIN PANEL</a>
+  </nav>
+  
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span id="userName" style="color: white; font-size: 14px; display: none;"></span>
+    <a href="login.html" id="loginBtn" class="nav-btn">Login / Daftar</a>
+    <button onclick="logout()" id="logoutBtn" class="nav-btn" style="display:none;">Logout</button>
+  </div>
+
+<style>
+
+.nav-btn{
+  background:#2196f3;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:8px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+.nav-btn:hover{
+  background:#1976d2;
+}
+#userName {
+  background: rgba(33, 150, 243, 0.2);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #2196f3;
+  font-weight: 600;
+}
+</style>
+
+</header>
+
+
+
+
+
+<!-- ================= BANNER SLIDER ================= -->
+<section class="banner-slider">
+  <div class="slider-container">
+    <button class="slider-btn prev" onclick="changeSlide(-1)">
+      <span>‹</span>
+    </button>
+    
+    <div class="slider-wrapper">
+      <div class="slides" id="slides">
+        <!-- Slide akan di-generate oleh JavaScript -->
+      </div>
+    </div>
+    
+    <button class="slider-btn next" onclick="changeSlide(1)">
+      <span>›</span>
+    </button>
+  </div>
+  
+  <!-- Dots Indicator -->
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<style>
+.banner-slider {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.slider-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #1a3a52;
+}
+
+.slider-wrapper {
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.status {
+      background: rgba(26, 58, 82, 0.8);
+      padding: 12px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(33, 150, 243, 0.3);
+    }
+    
+    .AOdot {
+      width: 10px;
+      height: 10px;
+      background: #4caf50;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f2638;
+}
+
+.slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(33, 150, 243, 0.8);
+  border: none;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+
+.slider-btn:hover {
+  background: rgba(33, 150, 243, 1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn.prev {
+  left: 15px;
+}
+
+.slider-btn.next {
+  right: 15px;
+}
+
+.slider-btn span {
+  line-height: 1;
+  margin-top: -3px;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(10, 77, 82, 0.3);
+}
+
+.dot.active {
+  background: #2196f3;
+  transform: scale(1.2);
+  border-color: rgba(33, 150, 243, 0.5);
+}
+
+.dot:hover {
+  background: rgba(33, 150, 243, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slide img {
+    height: 250px;
+  }
+  
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+  
+  .slider-btn.prev {
+    left: 10px;
+  }
+  
+  .slider-btn.next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide img {
+    height: 180px;
+  }
+  
+  .slider-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+}
+</style>
+
+<!-- ================= MENU MINIMALIST ================= -->
+ <br><br><a href="robux.html" style="
+  background:#2196f3;
+  color:#fff;
+  padding:15px 21px;
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+">
+Top Up Robux
+</a><br><br>
+
+
+<!-- ================= SEARCH ================= -->
+<br><br><section class="search-box">
+  <div class="search-container">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Cari produk atau kategori game..."
+      onkeyup="performSearch()"
+    >
+    <button class="clear-search" id="clearSearch" onclick="clearSearch()" style="display: none;">
+      ✕
+    </button>
+  </div>
+  
+  <!-- Search Results -->
+  <div id="searchResults" class="search-results" style="display: none;"></div>
+</section>
+
+<style>
+.search-box {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  color: #8899aa;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 15px 50px 15px 45px;
+  border: 2px solid rgba(33, 150, 243, 0.3);
+  border-radius: 25px;
+  background: #1a3a52;
+  color: white;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #2196f3;
+  box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+}
+
+.search-box input::placeholder {
+  color: #8899aa;
+}
+
+.clear-search {
+  position: absolute;
+  right: 15px;
+  background: rgba(244, 67, 54, 0.2);
+  border: none;
+  color: #f44336;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.clear-search:hover {
+  background: rgba(244, 67, 54, 0.4);
+  transform: scale(1.1);
+}
+
+.search-results {
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  right: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #1a3a52;
+  border: 2px solid rgba(33, 150, 243, 0.3);
+  border-radius: 15px;
+  z-index: 1000;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.search-section {
+  padding: 15px;
+  border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.search-section:last-child {
+  border-bottom: none;
+}
+
+.search-section-title {
+  color: #2196f3;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.search-item {
+  padding: 12px;
+  margin: 5px 0;
+  background: rgba(33, 150, 243, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.search-item:hover {
+  background: rgba(33, 150, 243, 0.2);
+  transform: translateX(5px);
+}
+
+.search-item-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(33, 150, 243, 0.1);
+  padding: 5px;
+}
+
+.search-item-info {
+  flex: 1;
+}
+
+.search-item-name {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.search-item-desc {
+  font-size: 12px;
+  color: #8899aa;
+}
+
+.highlight {
+  background: rgba(33, 150, 243, 0.4);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.no-results {
+  padding: 30px;
+  text-align: center;
+  color: #8899aa;
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+/* Scrollbar */
+.search-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results::-webkit-scrollbar-track {
+  background: rgba(33, 150, 243, 0.1);
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+  background: rgba(33, 150, 243, 0.5);
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: #2196f3;
+}
+</style>
+
+<!-- ================= KATEGORI GAME ================= -->
+<section class="section">
+  <h2>Kategori Game</h2>
+  <div id="gameCategories" class="game-categories"></div>
+</section>
+
+<style>
+.game-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.category-card {
+  background: linear-gradient(135deg, #1a3a52 0%, #0f2638 100%);
+  border: 2px solid rgba(33, 150, 243, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: white;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #2196f3;
+  box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+}
+
+.category-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 10px;
+  object-fit: contain;
+  border-radius: 10px;
+  padding: 8px;
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.category-name {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.category-count {
+  font-size: 12px;
+  color: #8899aa;
+}
+
+@media (max-width: 768px) {
+  .game-categories {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  
+  .category-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+</style>
+
+<!-- ================= PRODUK ================= -->
+<section class="section">
+  <h2>Produk Populer</h2>
+  <div id="productList" class="grid"></div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>Peta Situs</h4>
+      <a href="#">Beranda</a>
+      <a href="#">Gamepass</a>
+      <a href="robux.html">Top Up</a>
+      <a href="joki.html">Layanan Joki</a>
+      <a href="#">Cek Transaksi</a>
+    </div>
+    
+
+    <div class="footer-col">
+      <h4>Komunitas</h4>
+      <a href="#">Discord</a>
+      <a href="#">Masuk</a>
+      <a href="#">Daftar</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Perusahaan</h4>
+      <a href="#">Kebijakan Privasi</a>
+      <a href="#">Perjanjian Pengguna</a>
+      <a href="#">Pengembalian Dana</a>
+      <a href="#">Kontak Kami</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Pusat Bantuan</h4>
+      <a href="#">Panduan Transaksi</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="disclaimer">
+      ArddStoreID adalah platform independen dan tidak berafiliasi, didukung,
+      atau disponsori oleh Roblox Corporation. Seluruh merek dagang adalah milik
+      masing-masing pemiliknya dan digunakan hanya untuk identifikasi.
+    </p>
+
+    <div class="footer-bottom-row">
+      <p>© 2025 <strong>ArddStoreID</strong>. All Rights Reserved.</p>
+
+      <div class="social">
+  <a href="#" title="Instagram">
+    <img src="./assets/images/social/instagram.png" alt="Instagram">
+  </a>
+  <a href="https://discord.gg/ArddStore.ID" title="Discord" target="_blank">
+  <img src="./assets/images/social/discord.png" alt="Discord">
+</a>
+  <a href="#" title="TikTok">
+    <img src="./assets/images/social/tiktok.png" alt="TikTok">
+  </a>
+<a href="https://www.youtube.com/channel/UCS2Y1zaDS9FacLyCTYCFkkg" title="Youtube" target="_blank">
+  <img src="./assets/images/social/youtube.png" alt="Youtube">
+</a>
+
+<a href="https://web.whatsapp.com/send?phone=085755312921" title="Whatsapp" target="_blank">
+  <img src="./assets/images/social/whatsapp.png" alt="Whatsapp">
+</a>
+</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="js/categories.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Banner Slider Script -->
+<script>
+// GANTI PATH GAMBAR BANNER DI SINI - Bisa tambah lebih dari 4
+const bannerImages = [
+  {
+    src: 'assets/images/products/banner1.jpg',
+    alt: 'Promo Banner 1'
+  },
+  {
+    src: 'assets/images/products/banner2.jpg',
+    alt: 'Promo Banner 2'
+  },
+  {
+    src: 'assets/images/products/banner3.jpg',
+    alt: 'Promo Banner 3'
+  },
+  {
+    src: 'assets/images/products/banner4.jpg',
+    alt: 'Promo Banner 4'
+  }
+];
+
+let currentSlide = 0;
+let autoSlideInterval;
+
+// Render slides
+function renderSlides() {
+  const slidesContainer = document.getElementById('slides');
+  const dotsContainer = document.getElementById('sliderDots');
+  
+  // Render slides
+  slidesContainer.innerHTML = bannerImages.map(banner => `
+    <div class="slide">
+      <img src="${banner.src}" alt="${banner.alt}" onerror="this.src='assets/images/banners/default.jpg'">
+    </div>
+  `).join('');
+  
+  // Render dots
+  dotsContainer.innerHTML = bannerImages.map((_, index) => `
+    <span class="dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></span>
+  `).join('');
+}
+
+// Change slide
+function changeSlide(direction) {
+  const slides = document.getElementById('slides');
+  const totalSlides = bannerImages.length;
+  
+  currentSlide += direction;
+  
+  // Loop around
+  if (currentSlide >= totalSlides) {
+    currentSlide = 0;
+  } else if (currentSlide < 0) {
+    currentSlide = totalSlides - 1;
+  }
+  
+  updateSlider();
+  resetAutoSlide();
+}
+
+// Go to specific slide
+function goToSlide(index) {
+  currentSlide = index;
+  updateSlider();
+  resetAutoSlide();
+}
+
+// Update slider position and dots
+function updateSlider() {
+  const slides = document.getElementById('slides');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+  
+  // Move slides
+  slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+  
+  // Update dots
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === currentSlide);
+  });
+}
+
+// Auto slide
+function startAutoSlide() {
+  autoSlideInterval = setInterval(() => {
+    changeSlide(1);
+  }, 5000); // Ganti slide setiap 5 detik
+}
+
+function resetAutoSlide() {
+  clearInterval(autoSlideInterval);
+  startAutoSlide();
+}
+
+// Initialize slider
+renderSlides();
+startAutoSlide();
+
+// Pause on hover
+document.querySelector('.slider-container').addEventListener('mouseenter', () => {
+  clearInterval(autoSlideInterval);
+});
+
+document.querySelector('.slider-container').addEventListener('mouseleave', () => {
+  startAutoSlide();
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') {
+    changeSlide(-1);
+  } else if (e.key === 'ArrowRight') {
+    changeSlide(1);
+  }
+});
+
+// Touch swipe support
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.querySelector('.slider-container').addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.querySelector('.slider-container').addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  if (touchEndX < touchStartX - 50) {
+    changeSlide(1); // Swipe left
+  }
+  if (touchEndX > touchStartX + 50) {
+    changeSlide(-1); // Swipe right
+  }
+}
+</script>
+
+<!-- Game Categories Script -->
+<script>
+// Data kategori game dengan path gambar - GANTI PATH GAMBAR SESUAI KEBUTUHAN
+const gameCategories = [
+  {
+    id: 'roblox',
+    name: 'Roblox',
+    image: 'assets/images/categories/roblox.png',
+    count: 15
+  },
+  {
+    id: 'mobile-legends',
+    name: 'Mobile Legends',
+    image: 'assets/images/categories/mobile-legends.png',
+    count: 12
+  },
+  {
+    id: 'free-fire',
+    name: 'Free Fire',
+    image: 'assets/images/categories/free-fire.png',
+    count: 10
+  },
+  {
+    id: 'pubg',
+    name: 'PUBG Mobile',
+    image: 'assets/images/categories/pubg.png',
+    count: 8
+  },
+  {
+    id: 'genshin',
+    name: 'Genshin Impact',
+    image: 'assets/images/categories/genshin.png',
+    count: 7
+  },
+  {
+    id: 'valorant',
+    name: 'Valorant',
+    image: 'assets/images/categories/valorant.png',
+    count: 6
+  },
+  {
+    id: 'codm',
+    name: 'Call of Duty',
+    image: 'assets/images/categories/codm.png',
+    count: 9
+  },
+  {
+    id: 'steam',
+    name: 'Steam Wallet',
+    image: 'assets/images/categories/steam.png',
+    count: 5
+  }
+];
+
+// Render kategori game
+function renderGameCategories() {
+  const container = document.getElementById('gameCategories');
+  
+  container.innerHTML = gameCategories.map(category => `
+    <a href="category.html?game=${category.id}" class="category-card">
+      <img 
+        src="${category.image}" 
+        alt="${category.name}" 
+        class="category-icon"
+        onerror="this.src='assets/images/categories/default.png'"
+      >
+      <div class="category-name">${category.name}</div>
+      <div class="category-count">${category.count} Produk</div>
+    </a>
+  `).join('');
+}
+
+// Jalankan saat halaman dimuat
+renderGameCategories();
+</script>
+
+<!-- Search Functionality -->
+<script>
+// Fungsi highlight text
+function highlightText(text, query) {
+  if (!query) return text;
+  const regex = new RegExp(`(${query})`, 'gi');
+  return text.replace(regex, '<span class="highlight">$1</span>');
+}
+
+// Fungsi search
+function performSearch() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const resultsContainer = document.getElementById('searchResults');
+  const clearBtn = document.getElementById('clearSearch');
+  
+  // Tampilkan/sembunyikan tombol clear
+  clearBtn.style.display = query ? 'flex' : 'none';
+  
+  if (query.length === 0) {
+    resultsContainer.style.display = 'none';
+    return;
+  }
+  
+  if (query.length < 2) {
+    resultsContainer.innerHTML = '<div class="no-results"><div class="no-results-icon">⌨️</div><p>Ketik minimal 2 karakter untuk mencari...</p></div>';
+    resultsContainer.style.display = 'block';
+    return;
+  }
+  
+  // Cari di kategori game
+  const categoryResults = gameCategories.filter(category => 
+    category.name.toLowerCase().includes(query) ||
+    category.id.toLowerCase().includes(query)
+  );
+  
+  // Cari di produk (jika products tersedia)
+  let productResults = [];
+  if (typeof products !== 'undefined') {
+    productResults = products.filter(product => 
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query) ||
+      (product.price && product.price.toLowerCase().includes(query))
+    ).slice(0, 5); // Batasi 5 hasil produk
+  }
+  
+  // Tampilkan hasil
+  if (categoryResults.length === 0 && productResults.length === 0) {
+    resultsContainer.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <p>Tidak ada hasil untuk "<strong>${query}</strong>"</p>
+        <p style="font-size: 12px; margin-top: 5px;">Coba kata kunci lain</p>
+      </div>
+    `;
+  } else {
+    let html = '';
+    
+    // Tampilkan kategori
+    if (categoryResults.length > 0) {
+      html += '<div class="search-section">';
+      html += '<div class="search-section-title">📁 Kategori Game</div>';
+      categoryResults.forEach(category => {
+        html += `
+          <a href="category.html?game=${category.id}" class="search-item">
+            <img src="${category.image}" alt="${category.name}" class="search-item-icon" onerror="this.src='assets/images/categories/default.png'">
+            <div class="search-item-info">
+              <div class="search-item-name">${highlightText(category.name, query)}</div>
+              <div class="search-item-desc">${category.count} Produk tersedia</div>
+            </div>
+          </a>
+        `;
+      });
+      html += '</div>';
+    }
+    
+    // Tampilkan produk
+    if (productResults.length > 0) {
+      html += '<div class="search-section">';
+      html += '<div class="search-section-title">🎮 Produk</div>';
+      productResults.forEach(product => {
+        html += `
+          <a href="product.html?id=${product.id}" class="search-item">
+            <img src="${product.image}" alt="${product.name}" class="search-item-icon" onerror="this.src='assets/images/products/placeholder.jpg'">
+            <div class="search-item-info">
+              <div class="search-item-name">${highlightText(product.name, query)}</div>
+              <div class="search-item-desc">${highlightText(product.category, query)} • ${product.price}</div>
+            </div>
+          </a>
+        `;
+      });
+      html += '</div>';
+    }
+    
+    resultsContainer.innerHTML = html;
+  }
+  
+  resultsContainer.style.display = 'block';
+}
+
+// Fungsi clear search
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('clearSearch').style.display = 'none';
+}
+
+// Tutup hasil search saat klik di luar
+document.addEventListener('click', function(e) {
+  const searchBox = document.querySelector('.search-box');
+  const searchResults = document.getElementById('searchResults');
+  
+  if (searchBox && !searchBox.contains(e.target)) {
+    searchResults.style.display = 'none';
+  }
+});
+
+// Prevent close when clicking inside search results
+document.getElementById('searchResults').addEventListener('click', function(e) {
+  e.stopPropagation();
+});
+</script>
+
+<!-- Auth Management -->
+<script>
+function checkAuth() {
+  const isLogin = localStorage.getItem("login");
+  const adminSession = localStorage.getItem("adminSession");
+  const currentUser = localStorage.getItem("currentUser");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const adminPanelBtn = document.getElementById("adminPanelBtn");
+  const userName = document.getElementById("userName");
+  
+  // Cek apakah user login
+  if (isLogin === "true") {
+    loginBtn.style.display = "none";
+    logoutBtn.style.display = "inline-block";
+    
+    // Tampilkan nama user
+    if (currentUser) {
+      try {
+        const user = JSON.parse(currentUser);
+        userName.textContent = "👤 " + user.username;
+        userName.style.display = "inline-block";
+      } catch (e) {
+        console.error("Error parsing user data:", e);
+      }
+    }
+    
+    // Cek apakah yang login adalah admin
+    if (adminSession) {
+      try {
+        const session = JSON.parse(adminSession);
+        if (session.email === "ardias@admin") {
+          // Tampilkan tombol Admin Panel hanya untuk admin
+          adminPanelBtn.style.display = "inline-block";
+        }
+      } catch (e) {
+        console.error("Error parsing admin session:", e);
+      }
+    }
+  } else {
+    loginBtn.style.display = "inline-block";
+    logoutBtn.style.display = "none";
+    adminPanelBtn.style.display = "none";
+    userName.style.display = "none";
+  }
+}
+
+function logout() {
+  if (confirm("Yakin ingin logout?")) {
+    localStorage.removeItem("login");
+    localStorage.removeItem("adminSession");
+    localStorage.removeItem("currentUser");
+    location.reload();
+  }
+}
+
+// Update status admin
+function updateAdminStatus() {
+  const adminStatus = localStorage.getItem('adminStatus');
+  const statusText = document.getElementById('adminStatusText');
+  const statusDot = document.querySelector('.status .dot');
+  
+  if (statusText && statusDot) {
+    if (adminStatus === 'online') {
+      statusText.textContent = 'Admin Online';
+      statusDot.style.background = '#4caf50';
+    } else {
+      statusText.textContent = 'Admin Offline';
+      statusDot.style.background = '#f44336';
+    }
+  }
+}
+
+// Jalankan saat halaman dimuat
+checkAuth();
+updateAdminStatus();
+
+// Update status setiap 3 detik
+setInterval(updateAdminStatus, 3000);
+</script>
+
+<a href="livechat.html" class="chat-float"> 
+  <img src="assets/images/icons/chat.png" alt="Live Chat"> 
+</a>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<title>Top Up Robux | ArddStore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/images/products/logo.png" class="logo">
+  </div>
+
+  <nav class="nav-menu">
+    <a href="index.html">BERANDA</a>
+    <a href="#">GAMEPASS</a>
+    <a href="robux.html">TOP UP</a>
+    <a href="#">ITEM</a>
+    <a href="#">LAYANAN JOKI</a>
+    <a href="#">CEK TRANSAKSI</a>
+  </nav>
+<style>
+.navbar {
+  background: #081c34;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 60px;        /* ukuran utama */
+  width: auto;
+}
+
+
+nav a {
+  color: #cfe8ff;
+  text-decoration: none;
+  margin-left: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  color: #00b7ff;
+}@media (max-width: 768px) {
+  nav {
+    display: none;
+  }
+}
+</style>
+
+
+</header>
+
+
+
+<a href="index.html" class="btn-back">← Kembali</a>
+<STYLE>.btn-back {
+  display: inline-block;
+  margin: 20px;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: #2196f3;
+  border-radius: 10px;
+  text-decoration: none;
+}</STYLE>
+
+<style>
+:root {
+  --bg: #071a2f;
+  --card: #0c2a45;
+  --accent: #2196f3;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0b2d4f, var(--bg));
+  color: var(--white);
+}
+
+/* container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* header */
+.title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.subtitle {
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* stok */
+.stock {
+  display: inline-block;
+  background: rgba(34,197,94,0.15);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+/* card */
+.card {
+  background: linear-gradient(145deg, #0e355a, #071e34);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* pilihan robux */
+.robux-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.robux-btn {
+  background: var(--white);
+  color: #000;
+  padding: 12px 10px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.robux-btn span {
+  color: var(--accent);
+  font-size: 12px;
+  margin-left: 3px;
+}
+
+.robux-btn.active {
+  border-color: var(--accent);
+}
+
+/* input */
+.input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.input-box label {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+/* slider */
+.slider {
+  margin-top: 20px;
+}
+
+.slider input {
+  width: 100%;
+}
+
+/* total */
+.total {
+  text-align: right;
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.total span {
+  color: var(--accent);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .robux-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .input-group {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="title">Beli Robux dengan Mudah!</div>
+  <div class="subtitle">
+    Tambah Robux ke akunmu dan nikmati banyak pengalaman di game favoritmu!
+  </div>
+
+  <div class="stock">Tersedia <b id="stok">100.000</b> RBX</div>
+
+  <div class="card">
+
+    <!-- pilihan robux -->
+    <div class="robux-grid" id="robuxButtons"></div>
+
+    <!-- input -->
+    <div class="input-group">
+      <div class="input-box">
+        <label>Jumlah Robux</label>
+        <input type="number" id="jumlahRobux" value="50">
+      </div>
+
+      <div class="input-box">
+        <label>Harga Robux</label>
+        <input type="text" id="hargaRobux" readonly>
+      </div>
+    </div>
+
+    <!-- slider -->
+    <div class="slider">
+      <input type="range" id="slider" min="50" max="100000" step="50" value="50">
+      <small>Minimal 50 RBX</small>
+    </div>
+
+    <!-- total -->
+    <div class="total">
+      Total : <span id="totalHarga">Rp 0</span>
+
+      <!-- DETAIL AKUN -->
+      <div class="card">
+        <h3>Detail Akun</h3>
+        <h4>PERINGATAN!</h4><h5>Kesalahan Pengetikan Bukan Tanggung Jawab Kami!
+        <br>Pastikan Password Dan Username Sudah Benar!</h5>
+        <label>Username *</label>
+        <input type="text" placeholder="Masukkan Username Roblox..">
+        <label>Password *</label>
+        <input type="text" placeholder="Masukkan Password Roblox..">
+      </div>
+      <style>
+        h5{
+            color: #e70909ee;
+        }
+        h4{
+            color: #e70909ee;
+        }
+        
+      </style>
+      <!-- RINGKASAN PEMBAYARAN -->
+      <div class="card">
+        <h3>Ringkasan Pembayaran</h3>
+
+        <div class="summary-row">
+  <span>Jumlah</span>
+  <span id="sumJumlah">0 RBX</span>
+</div>
+
+<div class="summary-row">
+  <span>Harga Satuan</span>
+  <span id="sumHarga">Rp 0</span>
+</div>
+
+<div class="summary-row total">
+  <span>Total</span>
+  <span id="sumTotal">Rp 0</span>
+</div>
+
+          <h5>Belum Termasuk Pajak!</h5>
+        <div class="btn-group">
+
+<button class="btn buy" onclick="beliSekarang()">BELI</button>
+
+
+<script>
+function beliSekarang(){
+  const jumlah = parseInt(document.getElementById("jumlahRobux").value);
+  const hargaSatuan = 160;
+  const total = jumlah * hargaSatuan;
+
+  const dataCheckout = {
+    produk: "Robux",
+    jumlah: jumlah,
+    hargaSatuan: hargaSatuan,
+    total: total
+  };
+
+  localStorage.setItem("checkout", JSON.stringify(dataCheckout));
+  window.location.href = "checkout.html";
+}
+</script>
+
+          
+        </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+const pricePerRobux = 160;
+
+const robuxOptions = [100, 250, 400, 600, 800, 1000, 1250, 1400, 1650, 1800];
+
+const robuxButtons = document.getElementById("robuxButtons");
+const jumlahInput = document.getElementById("jumlahRobux");
+const hargaInput = document.getElementById("hargaRobux");
+const totalHarga = document.getElementById("totalHarga");
+const slider = document.getElementById("slider");
+
+/* RINGKASAN */
+const sumJumlah = document.getElementById("sumJumlah");
+const sumHarga = document.getElementById("sumHarga");
+const sumTotal = document.getElementById("sumTotal");
+
+/* render tombol */
+robuxOptions.forEach(val => {
+  const btn = document.createElement("div");
+  btn.className = "robux-btn";
+  btn.innerHTML = `${val} <span>RBX</span>`;
+
+  btn.onclick = () => {
+    document.querySelectorAll(".robux-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    jumlahInput.value = val;
+    slider.value = val;
+    hitung();
+  };
+
+  robuxButtons.appendChild(btn);
+});
+
+/* HITUNG SEMUANYA */
+function hitung() {
+  const jumlah = parseInt(jumlahInput.value) || 0;
+  const total = jumlah * pricePerRobux;
+
+  hargaInput.value = "Rp " + total.toLocaleString("id-ID");
+  totalHarga.innerText = "Rp " + total.toLocaleString("id-ID");
+
+  /* ringkasan */
+  sumJumlah.innerText = jumlah + " RBX";
+  sumHarga.innerText = "Rp " + pricePerRobux.toLocaleString("id-ID");
+  sumTotal.innerText = "Rp " + total.toLocaleString("id-ID");
+}
+
+/* event */
+jumlahInput.oninput = () => {
+  slider.value = jumlahInput.value;
+  hitung();
+};
+
+slider.oninput = () => {
+  jumlahInput.value = slider.value;
+  hitung();
+};
+
+hitung();
+
+function updateClock() {
+  const clock = document.getElementById("clock");
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString("id-ID");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+<div class="container">
+
+    <div class="grid">
+    </div>
+    <div class="help-section">
+      <h2>MENGALAMI KESULITAN SAAT ORDER?</h2>
+      <p>
+        Kami menyediakan panduan transaksi dalam bentuk video
+        agar lebih mudah dipahami!
+      </p>
+
+      <div class="help-buttons">
+        <a href="#" class="help-btn primary">Panduan Transaksi</a>
+        <a href="#" class="help-btn outline">Kontak Kami</a>
+      </div>
+    </div>
+
+    <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #071e34;
+      color: #fff;
+    }
+
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* === CARD UMUM === */
+    .card {
+      background: linear-gradient(145deg, #0c2a45, #071e34);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-top: 8px;
+    }
+
+    /* === RINGKASAN === */
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2196f3;
+    }
+
+    .btn-group  {
+      margin-top: 40px;
+      padding: 30px 20px;
+      background: linear-gradient(145deg, #0c2a45, #071e34);
+      border-radius: 18px;
+      text-align: center;
+    }
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn.buy {
+      background: #2196f3;
+      color: #000;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .btn.cart {
+      background: #2196f3;
+      color: #000;
+      font-size: 14px;
+      width: 50%;
+    }
+
+    /* === BANTUAN ORDER (INI YANG KAMU MAU) === */
+    .help-section {
+      margin-top: 40px;
+      padding: 30px 20px;
+      background: linear-gradient(145deg, #0c2a45, #071e34);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .help-section h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .help-section p {
+      margin: 10px 0 20px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    .help-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .help-btn {
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .help-btn.primary {
+      background: #2196f3;
+      color: #000;
+    }
+
+    .help-btn.outline {
+      border: 2px solid #2196f3;
+      color: #2196f3;
+    }
+  </style>
+
+</body>
+</html>

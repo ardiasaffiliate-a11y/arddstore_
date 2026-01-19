@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Kategori Game - ArddStoreID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #061a2f;
+      color: white;
+      min-height: 100vh;
+    }
+    
+    .navbar {
+      background: #1a3a52;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2196f3;
+    }
+    
+    .logo {
+      height: 40px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      gap: 25px;
+    }
+    
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .nav-menu a:hover {
+      color: #2196f3;
+    }
+    
+    .category-header {
+      background: linear-gradient(135deg, #1a3a52 0%, #0f2638 100%);
+      padding: 40px 20px;
+      text-align: center;
+      margin: 20px auto 30px;
+      border-radius: 15px;
+      max-width: 1200px;
+    }
+    
+    .category-header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    
+    .category-header .icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 15px;
+      object-fit: contain;
+      border-radius: 15px;
+      padding: 10px;
+      background: rgba(33, 150, 243, 0.1);
+    }
+    
+    .btn-back {
+      display: inline-block;
+      margin: 20px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: #2196f3;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .btn-back:hover {
+      background: #1976d2;
+      transform: translateX(-5px);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .product-card {
+      background: #1a3a52;
+      border: 2px solid rgba(33, 150, 243, 0.3);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #2196f3;
+      box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #0f2638;
+    }
+    
+    .product-info {
+      padding: 15px;
+    }
+    
+    .product-name {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    
+    .product-price {
+      color: #2196f3;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .no-products {
+      text-align: center;
+      padding: 60px 20px;
+      color: #8899aa;
+      grid-column: 1 / -1;
+      font-size: 18px;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      color: #2196f3;
+      grid-column: 1 / -1;
+      font-size: 18px;
+    }
+    
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .category-header h1 {
+        font-size: 28px;
+      }
+      
+      .category-header .icon {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div>
+    <img src="assets/images/products/logo.png" class="logo" alt="Logo">
+  </div>
+  <nav class="nav-menu">
+    <a href="index.html">BERANDA</a>
+    <a href="#">GAMEPASS</a>
+    <a href="robux.html">TOP UP</a>
+    <a href="#">ITEM</a>
+    <a href="livechat.html">LIVE CHAT</a>
+  </nav>
+</header>
+
+<a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+
+<div class="category-header">
+  <img id="categoryIcon" class="icon" src="assets/images/categories/roblox.png" alt="Category Icon">
+  <h1 id="categoryName">Kategori Game</h1>
+  <p id="categoryDesc">Pilih produk yang Anda inginkan</p>
+</div>
+
+<div class="products-grid" id="productsGrid">
+  <div class="loading">Memuat produk...</div>
+</div>
+
+<script>
+// ============= PRODUCTS DATA =============
+const products = [
+  {id:1,category:"Roblox",name:"Robux 1",price:"Rp 1.000",image:"./assets/images/products/robux-1-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:2,category:"Roblox",name:"Robux 10",price:"Rp 5.000",image:"./assets/images/products/robux-10-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:3,category:"Roblox",name:"Robux 50",price:"Rp 11.000",image:"./assets/images/products/robux-50-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:4,category:"Roblox",name:"Robux 100",price:"Rp 17.000",image:"./assets/images/products/robux-100-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:5,category:"Roblox",name:"Robux 200",price:"Rp 31.000",image:"./assets/images/products/robux-200-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:6,category:"Roblox",name:"Robux 300",price:"Rp 45.000",image:"./assets/images/products/robux-300-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:7,category:"Roblox",name:"Robux 400",price:"Rp 60.000",image:"./assets/images/products/robux-400-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:8,category:"Roblox",name:"Robux 500",price:"Rp 73.000",image:"./assets/images/products/robux-500-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:9,category:"Roblox",name:"Robux 600",price:"Rp 85.000",image:"./assets/images/products/robux-600-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:10,category:"Roblox",name:"Robux 700",price:"Rp 100.000",image:"./assets/images/products/robux-700-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:101,category:"Mobile Legends",name:"5 Diamond",price:"Rp 1.000",image:"./assets/images/products/ml-5.png",desc:"Top up 5 Diamond Mobile Legends untuk kebutuhan kecil seperti event harian atau trial item.",sellerNote:"Diproses otomatis setelah pembayaran berhasil.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:102,category:"Mobile Legends",name:"12 Diamond",price:"Rp 3.000",image:"./assets/images/products/ml-12.png",desc:"Top up 12 Diamond Mobile Legends resmi tanpa perlu login akun.",sellerNote:"Top up legal dan terpercaya.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:103,category:"Mobile Legends",name:"28 Diamond",price:"Rp 7.000",image:"./assets/images/products/ml-28.png",desc:"Top up 28 Diamond Mobile Legends dengan sistem pengiriman langsung ke akun.",sellerNote:"Tidak memerlukan email atau password.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:104,category:"Mobile Legends",name:"44 Diamond",price:"Rp 10.000",image:"./assets/images/products/ml-44.png",desc:"Top up 44 Diamond Mobile Legends untuk pembelian item premium.",sellerNote:"Diproses oleh sistem otomatis.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:105,category:"Mobile Legends",name:"59 Diamond",price:"Rp 13.000",image:"./assets/images/products/ml-59.png",desc:"Top up 59 Diamond Mobile Legends legal dan aman.",sellerNote:"Pengiriman cepat dan stabil.",requirement:"User ID dan Server wajib sesuai akun tujuan"}
+];
+
+console.log('Products loaded:', products.length);
+
+// Category mapping
+const categoryMapping = {
+  'roblox': 'Roblox',
+  'mobile-legends': 'Mobile Legends',
+  'free-fire': 'Free Fire',
+  'pubg': 'PUBG Mobile',
+  'genshin': 'Genshin Impact',
+  'valorant': 'Valorant',
+  'codm': 'Call of Duty Mobile',
+  'steam': 'Steam Wallet'
+};
+
+// Category info
+const categoryInfo = {
+  'roblox': { 
+    name: 'Roblox', 
+    image: 'assets/images/categories/roblox.png',
+    desc: 'Top up Robux resmi dengan metode gift'
+  },
+  'mobile-legends': { 
+    name: 'Mobile Legends', 
+    image: 'assets/images/categories/mobile-legends.png',
+    desc: 'Top up Diamond Mobile Legends legal dan aman'
+  },
+  'free-fire': { 
+    name: 'Free Fire', 
+    image: 'assets/images/categories/free-fire.png',
+    desc: 'Top up Diamond Free Fire resmi'
+  },
+  'pubg': { 
+    name: 'PUBG Mobile', 
+    image: 'assets/images/categories/pubg.png',
+    desc: 'Top up UC PUBG Mobile'
+  },
+  'genshin': { 
+    name: 'Genshin Impact', 
+    image: 'assets/images/categories/genshin.png',
+    desc: 'Top up Genesis Crystal Genshin Impact'
+  },
+  'valorant': { 
+    name: 'Valorant', 
+    image: 'assets/images/categories/valorant.png',
+    desc: 'Top up Valorant Points'
+  },
+  'codm': { 
+    name: 'Call of Duty Mobile', 
+    image: 'assets/images/categories/codm.png',
+    desc: 'Top up CP Call of Duty Mobile'
+  },
+  'steam': { 
+    name: 'Steam Wallet', 
+    image: 'assets/images/categories/steam.png',
+    desc: 'Steam Wallet Code untuk game Steam'
+  }
+};
+
+// Get parameter from URL
+const urlParams = new URLSearchParams(window.location.search);
+const gameId = urlParams.get('game');
+
+console.log('Game ID from URL:', gameId);
+
+// Update category header
+function updateCategoryHeader() {
+  if (gameId && categoryInfo[gameId]) {
+    const categoryIcon = document.getElementById('categoryIcon');
+    const categoryName = document.getElementById('categoryName');
+    const categoryDesc = document.getElementById('categoryDesc');
+    
+    categoryIcon.src = categoryInfo[gameId].image;
+    categoryIcon.alt = categoryInfo[gameId].name;
+    categoryName.textContent = categoryInfo[gameId].name;
+    categoryDesc.textContent = categoryInfo[gameId].desc || `Pilih produk ${categoryInfo[gameId].name} yang Anda inginkan`;
+    document.title = `${categoryInfo[gameId].name} - ArddStoreID`;
+    
+    categoryIcon.onerror = function() {
+      this.src = 'assets/images/categories/default.png';
+    };
+  } else {
+    document.getElementById('categoryName').textContent = 'Kategori Tidak Ditemukan';
+    document.getElementById('categoryDesc').textContent = 'Silakan kembali ke beranda';
+  }
+}
+
+// Render products
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  
+  if (!gameId) {
+    grid.innerHTML = '<div class="no-products">❌ Kategori tidak ditemukan<br><small>Silakan pilih kategori dari halaman utama</small></div>';
+    return;
+  }
+  
+  const categoryName = categoryMapping[gameId] || categoryInfo[gameId]?.name;
+  
+  console.log('Category name:', categoryName);
+  
+  if (!categoryName) {
+    grid.innerHTML = '<div class="no-products">❌ Kategori tidak ditemukan<br><small>Kategori yang Anda cari tidak tersedia</small></div>';
+    return;
+  }
+  
+  const filteredProducts = products.filter(product => 
+    product.category.toLowerCase() === categoryName.toLowerCase()
+  );
+  
+  console.log('Filtered products:', filteredProducts.length);
+  
+  if (filteredProducts.length === 0) {
+    grid.innerHTML = `
+      <div class="no-products">
+        📦 Belum ada produk tersedia untuk kategori ini
+        <br><small>Produk untuk ${categoryName} akan segera hadir</small>
+      </div>
+    `;
+    return;
+  }
+  
+  grid.innerHTML = filteredProducts.map(product => `
+    <a href="product.html?id=${product.id}" class="product-card">
+      <img src="${product.image}" alt="${product.name}" class="product-image" 
+           onerror="this.src='assets/images/products/placeholder.jpg'">
+      <div class="product-info">
+        <div class="product-name">${product.name}</div>
+        <div class="product-price">${product.price}</div>
+      </div>
+    </a>
+  `).join('');
+}
+
+// Initialize
+updateCategoryHeader();
+renderProducts();
+</script>
+
+</body>
+</html>

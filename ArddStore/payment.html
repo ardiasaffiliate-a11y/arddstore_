@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Pembayaran - ArddStoreID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b2744;
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      color: #2196f3;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      color: #8899aa;
+      font-size: 14px;
+    }
+    
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(26, 58, 82, 0.5);
+      border-radius: 15px;
+      border: 2px solid rgba(33, 150, 243, 0.2);
+    }
+    
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .step-number {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: rgba(33, 150, 243, 0.2);
+      border: 2px solid rgba(33, 150, 243, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    
+    .step.active .step-number {
+      background: #2196f3;
+      border-color: #2196f3;
+      box-shadow: 0 0 15px rgba(33, 150, 243, 0.5);
+    }
+    
+    .step.completed .step-number {
+      background: #4caf50;
+      border-color: #4caf50;
+    }
+    
+    .step-text {
+      font-size: 13px;
+      color: #8899aa;
+    }
+    
+    .step.active .step-text {
+      color: #2196f3;
+      font-weight: 600;
+    }
+    
+    .step-arrow {
+      color: rgba(33, 150, 243, 0.3);
+      font-size: 20px;
+    }
+    
+    .card {
+      background: #1a3a52;
+      border: 2px solid rgba(33, 150, 243, 0.3);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .card-title {
+      font-size: 18px;
+      color: #2196f3;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+    }
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      color: #8899aa;
+      font-size: 14px;
+    }
+    
+    .info-value {
+      color: white;
+      font-weight: 500;
+      text-align: right;
+      max-width: 60%;
+      word-wrap: break-word;
+    }
+    
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+    
+    .payment-option {
+      background: rgba(15, 38, 56, 0.5);
+      border: 2px solid rgba(33, 150, 243, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    
+    .payment-option:hover {
+      border-color: #2196f3;
+      background: rgba(33, 150, 243, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .payment-option.selected {
+      border-color: #2196f3;
+      background: rgba(33, 150, 243, 0.2);
+      box-shadow: 0 0 15px rgba(33, 150, 243, 0.4);
+    }
+    
+    .payment-logo {
+      width: 70px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 5px;
+    }
+    
+    .payment-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    .payment-name {
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: #e0e0e0;
+    }
+    
+    .payment-fee {
+      font-size: 11px;
+      color: #4caf50;
+      background: rgba(76, 175, 80, 0.1);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    
+    .price-summary {
+      background: rgba(15, 38, 56, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+    
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 15px;
+    }
+    
+    .price-row.total {
+      border-top: 2px solid rgba(33, 150, 243, 0.3);
+      margin-top: 10px;
+      padding-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #4caf50;
+    }
+    
+    .btn-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn-back {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .btn-confirm {
+      background: #2196f3;
+      color: white;
+    }
+    
+    .btn-confirm:hover {
+      background: #1976d2;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+    }
+    
+    .btn-confirm:disabled {
+      background: #555;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .alert {
+      background: rgba(244, 67, 54, 0.2);
+      border: 1px solid #f44336;
+      color: #ff8a80;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .alert.show {
+      display: block;
+    }
+    
+    @media (max-width: 768px) {
+      .step-indicator {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .step-arrow {
+        transform: rotate(90deg);
+      }
+      
+      .payment-methods {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .btn-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Pembayaran</h1>
+    <p>Selesaikan proses pembayaran Anda</p>
+  </div>
+  
+  <!-- Step Indicator -->
+  <div class="step-indicator">
+    <div class="step completed">
+      <div class="step-number">✓</div>
+      <div class="step-text">Detail Pesanan</div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step active">
+      <div class="step-number">2</div>
+      <div class="step-text">Metode Bayar</div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-text">Konfirmasi</div>
+    </div>
+  </div>
+  
+  <div class="alert" id="alert">
+    Silakan pilih metode pembayaran terlebih dahulu!
+  </div>
+  
+  <div class="card">
+    <div class="card-title">Informasi Produk</div>
+    <div class="info-row">
+      <span class="info-label">Nama Produk</span>
+      <span class="info-value" id="productName">-</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Harga</span>
+      <span class="info-value" id="productPrice">-</span>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-title">Informasi Pemesan</div>
+    <div class="info-row">
+      <span class="info-label">Username/ID Game</span>
+      <span class="info-value" id="username">-</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Catatan</span>
+      <span class="info-value" id="note">-</span>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-title">Pilih Metode Pembayaran</div>
+    <div class="payment-methods">
+      <div class="payment-option" data-method="qris" onclick="selectPayment('qris')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/qris.png" alt="QRIS" id="img-qris">
+        </div>
+        <div class="payment-name">QRIS</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+      <div class="payment-option" data-method="transfer" onclick="selectPayment('transfer')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/transferbri.png" alt="Transfer" id="img-transfer">
+        </div>
+        <div class="payment-name">Transfer Bank</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+      <div class="payment-option" data-method="dana" onclick="selectPayment('dana')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/dana.png" alt="DANA" id="img-dana">
+        </div>
+        <div class="payment-name">DANA</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+      <div class="payment-option" data-method="ovo" onclick="selectPayment('ovo')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/ovo.png" alt="OVO" id="img-ovo">
+        </div>
+        <div class="payment-name">OVO</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+      <div class="payment-option" data-method="gopay" onclick="selectPayment('gopay')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/gopay.png" alt="GoPay" id="img-gopay">
+        </div>
+        <div class="payment-name">GoPay</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+      <div class="payment-option" data-method="linkaja" onclick="selectPayment('linkaja')">
+        <div class="payment-logo">
+          <img src="assets/images/payment/linkaja.png" alt="LinkAja" id="img-linkaja">
+        </div>
+        <div class="payment-name">LinkAja</div>
+        <div class="payment-fee">Biaya: Rp 0</div>
+      </div>
+    </div>
+    
+    <div class="price-summary">
+      <div class="price-row">
+        <span>Harga Produk</span>
+        <span id="basePrice">-</span>
+      </div>
+      <div class="price-row">
+        <span>Biaya Admin</span>
+        <span>Rp 2.000</span>
+      </div>
+      <div class="price-row total">
+        <span>Total Pembayaran</span>
+        <span id="totalPrice">-</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="btn-container">
+    <button class="btn btn-back" onclick="goBack()">← Kembali</button>
+    <button class="btn btn-confirm" id="btnConfirm" onclick="createOrder()">Lanjut ke Pembayaran →</button>
+  </div>
+</div>
+
+<script>
+let selectedPayment = null;
+let orderData = null;
+
+// KONFIGURASI GAMBAR PAYMENT METHOD
+// Edit URL gambar di sini sesuai kebutuhan
+const PAYMENT_IMAGES = {
+  qris: 'assets/images/payment/qris.png',
+  transfer: 'assets/images/payment/transferbri.png',
+  dana: 'assets/images/payment/dana.png',
+  ovo: 'assets/images/payment/ovo.png',
+  gopay: 'assets/images/payment/gopay.png',
+  linkaja: 'assets/images/payment/linkaja.png'
+};
+
+// Load data dari localStorage
+window.addEventListener('load', () => {
+  const data = localStorage.getItem('pendingOrder');
+  
+  if (data) {
+    orderData = JSON.parse(data);
+    displayOrderData();
+    loadPaymentImages();
+  } else {
+    alert('Data pesanan tidak ditemukan!');
+    window.location.href = 'index.html';
+  }
+});
+
+function loadPaymentImages() {
+  Object.keys(PAYMENT_IMAGES).forEach(method => {
+    const img = document.getElementById(`img-${method}`);
+    if (img) {
+      img.src = PAYMENT_IMAGES[method];
+    }
+  });
+}
+
+function displayOrderData() {
+  document.getElementById('productName').textContent = orderData.productName;
+  document.getElementById('productPrice').textContent = orderData.productPrice;
+  document.getElementById('username').textContent = orderData.username;
+  document.getElementById('note').textContent = orderData.note || 'Tidak ada catatan';
+  
+  const priceText = orderData.productPrice.replace(/[^0-9]/g, '');
+  const basePrice = parseInt(priceText);
+  const adminFee = 2000;
+  const total = basePrice + adminFee;
+  
+  document.getElementById('basePrice').textContent = formatPrice(basePrice);
+  document.getElementById('totalPrice').textContent = formatPrice(total);
+}
+
+function formatPrice(price) {
+  return 'Rp ' + price.toLocaleString('id-ID');
+}
+
+function selectPayment(method) {
+  selectedPayment = method;
+  
+  document.querySelectorAll('.payment-option').forEach(option => {
+    option.classList.remove('selected');
+  });
+  
+  document.querySelector(`[data-method="${method}"]`).classList.add('selected');
+  document.getElementById('alert').classList.remove('show');
+}
+
+function goBack() {
+  window.history.back();
+}
+
+function createOrder() {
+  if (!selectedPayment) {
+    document.getElementById('alert').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  
+  const priceText = orderData.productPrice.replace(/[^0-9]/g, '');
+  const basePrice = parseInt(priceText);
+  const total = basePrice + 2000;
+  
+  const finalOrder = {
+    ...orderData,
+    paymentMethod: selectedPayment,
+    adminFee: 2000,
+    totalPrice: total,
+    timestamp: new Date().toISOString(),
+    status: 'pending_payment'
+  };
+  
+  localStorage.setItem('currentOrder', JSON.stringify(finalOrder));
+  
+  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  orders.push(finalOrder);
+  localStorage.setItem('orders', JSON.stringify(orders));
+  
+  localStorage.removeItem('pendingOrder');
+  
+  window.location.href = 'payment-process.html';
+}
+</script>
+
+</body>
+</html>

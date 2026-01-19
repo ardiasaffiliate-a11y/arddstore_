@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Detail Produk - ArddStoreID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b2744;
+      color: white;
+      min-height: 100vh;
+    }
+    
+    .navbar {
+      background: #1a3a52;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2196f3;
+    }
+    
+    .logo {
+      height: 40px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      gap: 25px;
+    }
+    
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .nav-menu a:hover {
+      color: #2196f3;
+    }
+    
+    .btn-back {
+      display: inline-block;
+      margin: 20px 30px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: #2196f3;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .btn-back:hover {
+      background: #1976d2;
+      transform: translateX(-5px);
+    }
+    
+    .product-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    
+    .product-left {
+      background: #1a3a52;
+      border: 2px solid rgba(33, 150, 243, 0.3);
+      border-radius: 15px;
+      padding: 30px;
+    }
+    
+    .product-image {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 2px solid rgba(33, 150, 243, 0.2);
+    }
+    
+    .btn-toggle {
+      width: 100%;
+      padding: 12px;
+      background: rgba(33, 150, 243, 0.2);
+      border: 2px solid #2196f3;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+    
+    .btn-toggle:hover {
+      background: rgba(33, 150, 243, 0.4);
+    }
+    
+    .product-desc {
+      background: rgba(15, 38, 56, 0.5);
+      padding: 20px;
+      border-radius: 8px;
+      line-height: 1.8;
+      color: #e0e0e0;
+    }
+    
+    .product-desc.hidden {
+      display: none;
+    }
+    
+    .product-right {
+      background: #1a3a52;
+      border: 2px solid rgba(33, 150, 243, 0.3);
+      border-radius: 15px;
+      padding: 30px;
+    }
+    
+    .product-right h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #2196f3;
+    }
+    
+    .price {
+      font-size: 28px;
+      font-weight: bold;
+      color: #4caf50;
+      margin-bottom: 20px;
+    }
+    
+    .seller-note {
+      background: rgba(33, 150, 243, 0.1);
+      border-left: 4px solid #2196f3;
+      padding: 15px;
+      margin-bottom: 25px;
+      border-radius: 5px;
+      color: #e0e0e0;
+    }
+
+    .login-warning {
+      background: rgba(255, 152, 0, 0.1);
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      margin-bottom: 25px;
+      border-radius: 5px;
+      color: #ffb74d;
+      display: none;
+    }
+
+    .login-warning.show {
+      display: block;
+    }
+    
+    form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #8899aa;
+    }
+    
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      background: rgba(15, 38, 56, 0.6);
+      border: 2px solid rgba(33, 150, 243, 0.3);
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+    
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: #2196f3;
+    }
+    
+    form textarea {
+      min-height: 100px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: #2196f3;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+      background: #1976d2;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+    }
+
+    .btn-login-redirect {
+      width: 100%;
+      padding: 15px;
+      background: #ff9800;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-login-redirect:hover {
+      background: #f57c00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #2196f3;
+      font-size: 18px;
+    }
+
+    .error-message {
+      text-align: center;
+      padding: 40px;
+      color: #f44336;
+      font-size: 18px;
+    }
+    
+    @media (max-width: 768px) {
+      .product-container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .navbar {
+        padding: 15px;
+      }
+      
+      .nav-menu {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div>
+    <img src="assets/images/products/logo.png" class="logo" alt="Logo">
+  </div>
+  <nav class="nav-menu">
+    <a href="index.html">BERANDA</a>
+    <a href="#">GAMEPASS</a>
+    <a href="robux.html">TOP UP</a>
+    <a href="#">ITEM</a>
+    <a href="livechat.html">LIVE CHAT</a>
+  </nav>
+</header>
+
+<a href="index.html" class="btn-back">← Kembali</a>
+
+<div class="product-container">
+  <!-- KIRI -->
+  <div class="product-left">
+    <img id="productImage" src="assets/images/products/placeholder.jpg" alt="Produk" class="product-image">
+
+    <button id="toggleDesc" class="btn-toggle">
+      Lihat Deskripsi
+    </button>
+
+    <div id="productDesc" class="product-desc hidden">
+      <h3 style="margin-bottom: 10px; color: #2196f3;">Deskripsi Produk</h3>
+      <p>Memuat deskripsi produk...</p>
+    </div>
+  </div>
+
+  <!-- KANAN -->
+  <div class="product-right">
+    <h1 id="productName">Loading...</h1>
+    <p class="price" id="productPrice">Rp -</p>
+
+    <div class="login-warning" id="loginWarning">
+      <strong>Perhatian:</strong><br>
+      Anda harus login terlebih dahulu untuk melakukan pemesanan.
+    </div>
+
+    <div class="seller-note" id="sellerNote">
+      <strong>Catatan Penting:</strong><br>
+      Pastikan username/ID yang Anda masukkan sudah benar.
+    </div>
+
+    <form id="orderForm" style="display: none;">
+      <label id="inputLabel">Username / ID Game</label>
+      <input type="text" id="username" placeholder="Masukkan username atau ID game Anda" required>
+
+      <label>Catatan untuk Penjual (Opsional)</label>
+      <textarea id="note" placeholder="Tulis catatan tambahan jika diperlukan..."></textarea>
+
+      <button type="submit" class="btn-primary">
+        Order Sekarang
+      </button>
+    </form>
+
+    <a href="#" id="loginRedirectBtn" class="btn-login-redirect" style="display: none;">
+      Login untuk Order
+    </a>
+  </div>
+</div>
+
+<script>
+// ============= PRODUCTS DATA =============
+const products = [
+  {id:1,category:"Roblox",name:"Robux 1",price:"Rp 1.000",image:"./assets/images/products/robux-1-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:2,category:"Roblox",name:"Robux 10",price:"Rp 5.000",image:"./assets/images/products/robux-10-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:3,category:"Roblox",name:"Robux 50",price:"Rp 11.000",image:"./assets/images/products/robux-50-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:4,category:"Roblox",name:"Robux 100",price:"Rp 17.000",image:"./assets/images/products/robux-100-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:5,category:"Roblox",name:"Robux 200",price:"Rp 31.000",image:"./assets/images/products/robux-200-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:6,category:"Roblox",name:"Robux 300",price:"Rp 45.000",image:"./assets/images/products/robux-300-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:7,category:"Roblox",name:"Robux 400",price:"Rp 60.000",image:"./assets/images/products/robux-400-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:8,category:"Roblox",name:"Robux 500",price:"Rp 73.000",image:"./assets/images/products/robux-500-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:9,category:"Roblox",name:"Robux 600",price:"Rp 85.000",image:"./assets/images/products/robux-600-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:10,category:"Roblox",name:"Robux 700",price:"Rp 100.000",image:"./assets/images/products/robux-700-5hari.png",desc:"Robux resmi dikirim melalui metode gift. Estimasi proses 1–5 hari kerja.",sellerNote:"Pastikan username Roblox benar. Kesalahan username bukan tanggung jawab penjual.",requirement:"Username Roblox WAJIB diisi dan akun tidak private."},
+  {id:101,category:"Mobile Legends",name:"5 Diamond",price:"Rp 1.000",image:"./assets/images/products/ml-5.png",desc:"Top up 5 Diamond Mobile Legends untuk kebutuhan kecil seperti event harian atau trial item. Diamond dikirim langsung ke akun tujuan secara aman.",sellerNote:"Diproses otomatis setelah pembayaran berhasil.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:102,category:"Mobile Legends",name:"12 Diamond",price:"Rp 3.000",image:"./assets/images/products/ml-12.png",desc:"Top up 12 Diamond Mobile Legends resmi tanpa perlu login akun. Cocok untuk top up ringan dengan proses cepat.",sellerNote:"Top up legal dan terpercaya.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:103,category:"Mobile Legends",name:"28 Diamond",price:"Rp 7.000",image:"./assets/images/products/ml-28.png",desc:"Top up 28 Diamond Mobile Legends dengan sistem pengiriman langsung ke akun. Aman untuk semua server.",sellerNote:"Tidak memerlukan email atau password.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:104,category:"Mobile Legends",name:"44 Diamond",price:"Rp 10.000",image:"./assets/images/products/ml-44.png",desc:"Top up 44 Diamond Mobile Legends untuk pembelian item premium dan kebutuhan event.",sellerNote:"Diproses oleh sistem otomatis.",requirement:"User ID dan Server wajib sesuai akun tujuan"},
+  {id:105,category:"Mobile Legends",name:"59 Diamond",price:"Rp 13.000",image:"./assets/images/products/ml-59.png",desc:"Top up 59 Diamond Mobile Legends legal dan aman. Cocok untuk lucky spin dan skin murah.",sellerNote:"Pengiriman cepat dan stabil.",requirement:"User ID dan Server wajib sesuai akun tujuan"}
+];
+
+console.log('Products loaded:', products.length);
+
+// Toggle description
+const toggleBtn = document.getElementById('toggleDesc');
+const descDiv = document.getElementById('productDesc');
+
+toggleBtn.addEventListener('click', () => {
+  descDiv.classList.toggle('hidden');
+  toggleBtn.textContent = descDiv.classList.contains('hidden') ? 'Lihat Deskripsi' : 'Sembunyikan Deskripsi';
+});
+
+// Get product ID from URL
+const urlParams = new URLSearchParams(window.location.search);
+const productId = parseInt(urlParams.get('id'));
+
+console.log('Product ID from URL:', productId);
+
+// Load product
+function loadProduct() {
+  const product = products.find(p => p.id === productId);
+  
+  console.log('Found product:', product);
+  
+  if (product) {
+    document.getElementById('productName').textContent = product.name;
+    document.getElementById('productPrice').textContent = product.price;
+    document.getElementById('productImage').src = product.image;
+    document.getElementById('productImage').onerror = function() {
+      this.src = 'assets/images/products/placeholder.jpg';
+    };
+    
+    document.getElementById('productDesc').innerHTML = `
+      <h3 style="margin-bottom: 10px; color: #2196f3;">Deskripsi Produk</h3>
+      <p>${product.desc}</p>
+    `;
+    
+    if (product.sellerNote) {
+      document.getElementById('sellerNote').innerHTML = `
+        <strong>Catatan Penting:</strong><br>
+        ${product.sellerNote}
+      `;
+    }
+    
+    if (product.requirement) {
+      document.getElementById('inputLabel').textContent = product.requirement.split(' WAJIB')[0];
+    }
+    
+    document.title = `${product.name} - ArddStoreID`;
+  } else {
+    document.getElementById('productName').textContent = 'Produk Tidak Ditemukan';
+    document.getElementById('productPrice').textContent = '';
+    document.getElementById('productDesc').innerHTML = `
+      <h3 style="margin-bottom: 10px; color: #f44336;">Error</h3>
+      <p>Produk dengan ID ${productId} tidak ditemukan.</p>
+    `;
+  }
+}
+
+loadProduct();
+
+// Check login status
+function checkLoginStatus() {
+  const isLogin = localStorage.getItem("login");
+  const orderForm = document.getElementById('orderForm');
+  const loginRedirectBtn = document.getElementById('loginRedirectBtn');
+  const loginWarning = document.getElementById('loginWarning');
+  
+  if (isLogin === "true") {
+    orderForm.style.display = 'block';
+    loginRedirectBtn.style.display = 'none';
+    loginWarning.classList.remove('show');
+  } else {
+    orderForm.style.display = 'none';
+    loginRedirectBtn.style.display = 'inline-block';
+    loginWarning.classList.add('show');
+    
+    loginRedirectBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.setItem('redirectAfterLogin', window.location.href);
+      window.location.href = 'login.html';
+    });
+  }
+}
+
+checkLoginStatus();
+
+// Handle form submit
+document.getElementById('orderForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const isLogin = localStorage.getItem("login");
+  if (isLogin !== "true") {
+    alert("Anda harus login terlebih dahulu!");
+    localStorage.setItem('redirectAfterLogin', window.location.href);
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  const username = document.getElementById('username').value;
+  const note = document.getElementById('note').value;
+  const productName = document.getElementById('productName').textContent;
+  const productPrice = document.getElementById('productPrice').textContent;
+  
+  const pendingOrder = {
+    productId: productId,
+    productName: productName,
+    productPrice: productPrice,
+    username: username,
+    note: note
+  };
+  
+  localStorage.setItem('pendingOrder', JSON.stringify(pendingOrder));
+  window.location.href = 'payment.html';
+});
+</script>
+
+</body>
+</html>

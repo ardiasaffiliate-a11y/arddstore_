@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<title>Login - ArddStoreID</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #071e34;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.btn-back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: #2196f3;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.3s;
+  z-index: 100;
+}
+
+.btn-back:hover {
+  background: #1976d2;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.box {
+  background: #0c2a45;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-section h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #2196f3;
+}
+
+.logo-section p {
+  color: #8899aa;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #8899aa;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2196f3;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+input::placeholder {
+  color: #6b7c8d;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: #2196f3;
+  border: none;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: #1976d2;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+.link-section {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.link-section a {
+  color: #2196f3;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.link-section a:hover {
+  color: #64b5f6;
+  text-decoration: underline;
+}
+
+.info-box {
+  background: rgba(33, 150, 243, 0.1);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #8899aa;
+  text-align: center;
+}
+
+.redirect-info {
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #81c784;
+  text-align: center;
+  display: none;
+}
+
+.redirect-info.show {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .btn-back {
+    position: static;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  
+  .box {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="btn-back">← Kembali</a>
+
+<div class="container">
+  <div class="box">
+    <div class="logo-section">
+      <h1>ArddStoreID</h1>
+      <p>Silakan login untuk melanjutkan</p>
+    </div>
+
+    <!-- Info jika ada redirect dari halaman produk -->
+    <div class="redirect-info" id="redirectInfo">
+      <strong>Info:</strong><br>
+      Silakan login untuk melanjutkan pemesanan produk
+    </div>
+
+    <div class="info-box">
+      Gunakan No. Telepon/Email Untuk Login
+    </div>
+
+    <div class="form-group">
+      <label>No. Telepon / Email</label>
+      <input type="text" id="identifier" placeholder="08xxxxxxxxxx atau email@example.com">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Masukkan password">
+    </div>
+    
+    <button class="btn-login" onclick="login()">LOGIN</button>
+    
+    <div class="link-section">
+      <a href="register.html">Belum punya akun? Daftar sekarang</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cek apakah ada redirect URL yang disimpan
+window.addEventListener('DOMContentLoaded', () => {
+  const redirectUrl = localStorage.getItem('redirectAfterLogin');
+  const redirectInfo = document.getElementById('redirectInfo');
+  
+  if (redirectUrl) {
+    redirectInfo.classList.add('show');
+  }
+});
+
+function login() {
+  const identifier = document.getElementById("identifier").value.trim();
+  const pass = document.getElementById("password").value;
+
+  if (!identifier || !pass) {
+    alert("Harap isi semua kolom!");
+    return;
+  }
+
+  // Cek apakah login sebagai admin
+  const ADMIN_EMAIL = "ardias@admin";
+  const ADMIN_PASSWORD = "ardias2424";
+
+  if (identifier === ADMIN_EMAIL) {
+    if (pass === ADMIN_PASSWORD) {
+      // Login admin berhasil
+      const adminSession = {
+        email: identifier,
+        loginTime: new Date().toISOString(),
+        role: 'admin',
+        username: 'Administrator'
+      };
+      
+      localStorage.setItem("adminSession", JSON.stringify(adminSession));
+      localStorage.setItem("login", "true");
+      localStorage.setItem("currentUser", JSON.stringify({
+        username: 'Administrator',
+        email: identifier
+      }));
+      
+      alert("Login Admin berhasil! Selamat datang Administrator");
+      
+      // Cek apakah ada redirect URL
+      const redirectUrl = localStorage.getItem('redirectAfterLogin');
+      if (redirectUrl) {
+        localStorage.removeItem('redirectAfterLogin');
+        window.location.href = redirectUrl;
+      } else {
+        window.location.href = "admin-panel.html";
+      }
+    } else {
+      alert("Password admin salah!");
+    }
+    return;
+  }
+
+  // Jika bukan admin, cek login customer
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    alert("Akun belum terdaftar! Silakan daftar terlebih dahulu.");
+    return;
+  }
+
+  // Cek apakah login menggunakan phone atau email
+  const isValidLogin = (identifier === user.phone) || (identifier === user.email);
+
+  if (isValidLogin && pass === user.password) {
+    localStorage.setItem("login", "true");
+    localStorage.setItem("currentUser", JSON.stringify({
+      username: user.username,
+      phone: user.phone,
+      email: user.email
+    }));
+    
+    alert("Login berhasil! Selamat datang " + user.username);
+    
+    // Cek apakah ada redirect URL yang tersimpan
+    const redirectUrl = localStorage.getItem('redirectAfterLogin');
+    
+    if (redirectUrl) {
+      // Hapus redirect URL dari localStorage
+      localStorage.removeItem('redirectAfterLogin');
+      // Redirect ke halaman yang diminta
+      window.location.href = redirectUrl;
+    } else {
+      // Jika tidak ada redirect URL, ke halaman utama
+      window.location.href = "index.html";
+    }
+  } else {
+    alert("No telepon/email atau password salah!");
+  }
+}
+
+// Enter key handling
+document.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    login();
+  }
+});
+
+// Auto-focus pada input pertama
+setTimeout(() => {
+  document.getElementById('identifier').focus();
+}, 300);
+</script>
+
+</body>
+</html>
